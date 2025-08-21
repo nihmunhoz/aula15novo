@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ice - Artigos de Verão</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Nova Paleta de Cores: #006466, #065a60, #0b525b, #144552, #1b3a4b, #212f45, #272640, #312244, #3e1f47, #4d194d */
+
+        /* Estilos globais e da barra de navegação */
+        :root {
+            --cor-principal: #006466;
+            --cor-secundaria: #065a60;
+            --cor-clara: #0b525b;
+            --cor-background: #144552;
+            --cor-texto: #f6fff8; /* Cor de texto clara para contraste */
+            --cor-destaque: #cce3de; /* Cor para destacar elementos, clara */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--cor-background);
+            color: var(--cor-texto);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        header {
+            background-color: var(--cor-principal);
+            color: var(--cor-texto);
+            padding: 1.5rem 0; /* Aumenta o padding para mais espaço */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        #logo-img {
+            height: 40px; /* Ajuste a altura conforme necessário para o seu logo */
+            width: auto;
+            border-radius: 8px; /* Borda arredondada para a imagem */
+            background-color: var(--cor-destaque);
+        }
+
+        .logo-text {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--cor-texto);
+        }
+
+        nav {
+            display: flex;
+            gap: 1.5rem;
+            flex-grow: 1;
+            align-items: center;
+        }
+
+        .menu-links a {
+            color: var(--cor-texto);
+            text-decoration: none; /* Remove o sublinhado */
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        .menu-links a:hover {
+            color: var(--cor-destaque);
+        }
+
+        /* Barra de pesquisa e filtro */
+        .search-container {
+            display: flex;
+            gap: 0.5rem;
+            flex-grow: 2;
+            max-width: 400px;
+            margin-left: auto;
+        }
+
+        .search-container input, .search-container select {
+            border: none;
+            padding: 0.75rem;
+            border-radius: 8px;
+            background-color: var(--cor-clara);
+            color: var(--cor-texto);
+        }
+
+        .search-container input::placeholder {
+            color: var(--cor-destaque);
+            opacity: 0.7;
+        }
+
+        .search-container input {
+            flex-grow: 1;
+        }
+        
+        .search-container select {
+            cursor: pointer;
+        }
+
+        .buy-button {
+            background-color: var(--cor-destaque);
+            color: var(--cor-background);
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s, color 0.3s;
+            white-space: nowrap;
+        }
+
+        .buy-button:hover {
+            background-color: #f6fff8; /* Um branco leve para o hover */
+        }
+        
+        /* Layout principal da vitrine de produtos */
+        main {
+            padding: 2rem 0;
+        }
+
+        .main-title {
+            margin-bottom: 2rem; /* Aumenta o espaço abaixo do título */
+            font-size: 2.5rem;
+            text-align: center;
+            color: var(--cor-destaque);
+        }
+
+        .product-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+        
+        .product-item {
+            background-color: var(--cor-secundaria);
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            padding: 1rem;
+            width: 100%;
+            max-width: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .product-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        .product-image-container {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            background-color: var(--cor-clara);
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .product-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .product-image-placeholder {
+            color: var(--cor-destaque);
+            font-weight: 600;
+            font-size: 1.2rem;
+            opacity: 0.7;
+        }
+        
+        .product-info {
+            margin-top: 1rem;
+            width: 100%;
+        }
+
+        .product-info h3 {
+            font-size: 1.25rem;
+            color: var(--cor-texto);
+        }
+        
+        .product-info p {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--cor-destaque);
+            margin: 0.5rem 0;
+        }
+
+        .product-buy-btn {
+            background-color: var(--cor-principal);
+            color: var(--cor-texto);
+            border: none;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            width: 100%;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .product-buy-btn:hover {
+            background-color: var(--cor-secundaria);
+        }
+
+        /* Estilos do modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.4);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: var(--cor-background);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            text-align: center;
+            position: relative;
+            max-width: 500px;
+        }
+
+        .modal-content h2 {
+            margin-bottom: 1rem;
+            color: var(--cor-texto);
+        }
+
+        .close-button {
+            color: #aaa;
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Estilos responsivos */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .logo-container, .search-container, .buy-button {
+                width: 100%;
+                text-align: center;
+            }
+            .search-container {
+                flex-direction: column;
+            }
+            nav {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+            <div class="logo-container">
+                <img id="logo-img" src="https://placehold.co/100x40/cce3de/006466?text=LOGO" alt="Placeholder para o logo do site">
+                <span class="logo-text">Ice</span>
+            </div>
+            <nav class="menu-links">
+                <a href="#">Início</a>
+                <a href="#">Promoções</a>
+                <a href="#">Suporte</a>
+            </nav>
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Pesquisar produtos...">
+                <select id="filterSelect">
+                    <option value="all">Todas as Categorias</option>
+                    <option value="ar-condicionado">Ar Condicionado</option>
+                    <option value="piscinas">Piscinas</option>
+                    <option value="ventiladores">Ventiladores</option>
+                    <option value="refrigeradores">Refrigeradores</option>
+                </select>
+            </div>
+            <button class="buy-button" id="cartButton">Carrinho (<span id="cartCount">0</span>)</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1 class="main-title">Artigos para o Calor</h1>
+        <section class="product-grid" id="productGrid">
+            <div class="product-item ar-condicionado">
+                <div class="product-image-container">
+                    <img src="https://www.lg.com/content/dam/channel/wcms/br/images/ar-condicionado-residencial/s3-q12jar1k_eb2gam1_essp_br_c/gallery/DZ-1.jpg" alt="Placeholder para a imagem do produto">
+                    <span class="product-image-placeholder">Imagem Ar Condicionado</span>
+                </div>
+                <div class="product-info">
+                    <h3>Ar condicionado portátil</h3>
+                    <p>R$ 1.500,00</p>
+                    <button class="product-buy-btn">Comprar</button>
+                </div>
+            </div>
+            
+            <div class="product-item ar-condicionado">
+                <div class="product-image-container">
+                    <img src="https://placehold.co/300x200/0b525b/cce3de?text=Imagem+Ar+Condicionado" alt="Placeholder para a imagem do produto">
+                    <span class="product-image-placeholder">Imagem Ar Condicionado</span>
+                </div>
+                <div class="product-info">
+                    <h3>Ar condicionado de parede</h3>
+                    <p>R$ 2.500,00</p>
+                    <button class="product-buy-btn">Comprar</button>
+                </div>
+            </div>
+
+            <div class="product-item piscinas">
+                <div class="product-image-container">
+                    <img src="https://placehold.co/300x200/0b525b/cce3de?text=Imagem+Piscina" alt="Placeholder para a imagem do produto">
+                    <span class="product-image-placeholder">Imagem Piscina</span>
+                </div>
+                <div class="product-info">
+                    <h3>Piscina inflável</h3>
+                    <p>R$ 250,00</p>
+                    <button class="product-buy-btn">Comprar</button>
+                </div>
+            </div>
+
+            <div class="product-item piscinas">
+                <div class="product-image-container">
+                    <img src="https://placehold.co/300x200/0b525b/cce3de?text=Imagem+Piscina" alt="Placeholder para a imagem do produto">
+                    <span class="product-image-placeholder">Imagem Piscina</span>
+                </div>
+                <div class="product-info">
+                    <h3>Piscina de fibra</h3>
+                    <p>R$ 15.000,00</p>
+                    <button class="product-buy-btn">Comprar</button>
+                </div>
+            </div>
+
+            <div class="product-item ventiladores">
+                <div class="product-image-container">
+                    <img src="https://placehold.co/300x200/0b525b/cce3de?text=Imagem+Ventilador" alt="Placeholder para a imagem do produto">
+                    <span class="product-image-placeholder">Imagem Ventilador</span>
+                </div>
+                <div class="product-info">
+                    <h3>Ventilador de teto</h3>
+                    <p>R$ 300,00</p>
+                    <button class="product-buy-btn">Comprar</button>
+                </div>
+            </div>
+
+            <div class="product-item refrigeradores">
+                <div class="product-image-container">
+                    <img src="https://placehold.co/300x200/0b525b/cce3de?text=Imagem+Refrigerador" alt="Placeholder para a imagem do produto">
+                    <span class="product-image-placeholder">Imagem Refrigerador</span>
+                </div>
+                <div class="product-info">
+                    <h3>Mini geladeira</h3>
+                    <p>R$ 900,00</p>
+                    <button class="product-buy-btn">Comprar</button>
+                </div>
+            </div>
+            
+        </section>
+    </main>
+    
+    <div id="purchaseModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Compra Confirmada!</h2>
+            <p>Seu pedido foi processado. Você receberá um e-mail com o link de rastreamento. Obrigado por comprar na Ice!</p>
+        </div>
+    </div>
+
+    <script>
+        // Lógica de manipulação do DOM e eventos
+        document.addEventListener('DOMContentLoaded', () => {
+            const buyButtons = document.querySelectorAll('.product-buy-btn');
+            const cartCountElement = document.getElementById('cartCount');
+            const cartButton = document.getElementById('cartButton');
+            const modal = document.getElementById('purchaseModal');
+            const closeButton = document.querySelector('.close-button');
+            const searchInput = document.getElementById('searchInput');
+            const filterSelect = document.getElementById('filterSelect');
+            const productItems = document.querySelectorAll('.product-item');
+
+            let cartCount = 0;
+
+            // Adiciona evento de clique a todos os botões de compra
+            buyButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Atualiza a contagem do carrinho
+                    cartCount++;
+                    cartCountElement.textContent = cartCount;
+                    // Exibe o modal
+                    modal.style.display = 'flex';
+                });
+            });
+
+            // Fecha o modal ao clicar no 'x'
+            closeButton.addEventListener('click', () => {
+                modal.style.display = 'none';
+            });
+
+            // Fecha o modal ao clicar fora dele
+            window.addEventListener('click', (event) => {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+
+            // Lógica de pesquisa e filtro
+            const filterProducts = () => {
+                const searchTerm = searchInput.value.toLowerCase();
+                const selectedCategory = filterSelect.value;
+
+                productItems.forEach(item => {
+                    const itemName = item.querySelector('h3').textContent.toLowerCase();
+                    const isNameMatch = itemName.includes(searchTerm);
+                    const isCategoryMatch = selectedCategory === 'all' || item.classList.contains(selectedCategory);
+
+                    if (isNameMatch && isCategoryMatch) {
+                        item.style.display = 'flex';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            };
+
+            // Adiciona eventos para pesquisa e filtro
+            searchInput.addEventListener('input', filterProducts);
+            filterSelect.addEventListener('change', filterProducts);
+        });
+    </script>
+</body>
+</html>
